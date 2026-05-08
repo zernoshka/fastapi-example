@@ -43,6 +43,7 @@ app, limiter = get_app()
 
 
 @app.get("/")
+@app.get("/test")
 @limiter.limit("30/minute")
 def read_root(request: Request):
     return {"Hello": "World"}
@@ -51,3 +52,10 @@ def read_root(request: Request):
 @app.get("/items/{item_id}")
 def read_item(item_id: int, q: Union[str, None] = None):
     return {"item_id": item_id, "q": q}
+
+
+import time
+@app.get("/long")
+def long_running_request(request: Request):
+    time.sleep(10)
+    return ["hello", "bye"]
